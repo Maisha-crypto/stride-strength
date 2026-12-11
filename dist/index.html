@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Your personal training, nutrition and recovery planner.">
+<title>Stride & Strength</title>
+<link rel="icon" href="strength-icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script src="exercise-guides.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="mark" aria-hidden="true"><span class="dumbbell"></span></span><span>Stride <i>&amp;</i> Strength</span></a>
+  <nav aria-label="Workspace">
+    <a href="#overview"><span aria-hidden="true">◈</span> Overview</a>
+    <a href="#training"><span class="dumbbell" aria-hidden="true"></span> Training</a>
+    <a href="#exercises"><span aria-hidden="true">▤</span> Exercises</a>
+    <a href="#nutrition"><span aria-hidden="true">◉</span> Nutrition</a>
+    <a href="#supplements"><span aria-hidden="true">⊕</span> Supplements</a>
+    <a href="#routines"><span aria-hidden="true">◷</span> Routines</a>
+    <a href="#progress"><span aria-hidden="true">▥</span> Progress</a>
+  </nav>
+  <p class="side-note">Logs are saved in this browser.</p>
+</aside>
+<main>
+  <header class="top"><span>My fitness workspace</span><time id="today"></time></header>
+  <section id="overview" class="page">
+    <div class="hero">
+      <div class="hero-copy"><h1>Train for a<br>stronger you.</h1><p>Three full-body lifts and two interval walks each week.</p><a class="button accent" href="#training">Open training plan</a></div>
+      <div class="hero-art" aria-hidden="true"><div class="lane lane-a"></div><div class="lane lane-b"></div><div class="lane lane-c"></div><div class="lane lane-d"></div></div>
+    </div>
+    <div class="section-head"><h2>This week</h2><span id="week-range" class="muted"></span></div>
+    <div class="stats" id="stats"></div>
+    <div class="week-strip" id="week-strip" aria-label="This week’s sessions"></div>
+    <div class="grid">
+      <article class="card today-card" id="today-card"><p class="eyebrow">Today’s plan</p><h2 id="today-title"></h2><p id="today-detail"></p><a href="#training" id="today-session">View session</a></article>
+      <article class="card"><h2>Your weekly schedule</h2><p>Lift on Tuesday, Wednesday and Friday. Walk on Monday and Thursday, with an optional Saturday walk and Sunday rest. Select a day above to open its session.</p></article>
+    </div>
+  </section>
+  <section id="exercises" class="page" hidden>
+    <div class="section-head"><div><h1>Exercises</h1></div><label class="exercise-search">Find an exercise <input id="exercise-search" type="search" placeholder="Search by name"></label></div>
+    <p class="page-intro">Select an exercise to watch a short form demo and see its start, middle and finish frames.</p>
+    <p class="page-resources"><a href="gym-guide.png" target="_blank" rel="noreferrer">Original gym guide and frame source</a></p>
+    <div id="exercise-catalog"></div>
+    <p id="exercise-empty" role="status" hidden>No exercises found.</p>
+  </section>
+  <section id="training" class="page" hidden>
+    <div class="section-head"><h1>Training</h1><label class="date-label">Session date <input type="date" id="training-date" required></label></div>
+    <p class="page-intro">Select a day to see your plan. Open an exercise by name or start the interval timer on a walking day.</p>
+    <div id="days" class="days" aria-label="Days in selected week"></div>
+    <article class="card" id="session"></article>
+    <article id="walk-timer" class="card" hidden>
+      <h2>Interval timer</h2>
+      <p>Warm up with a few easy minutes. Each round is <strong>3 minutes brisk, then 3 minutes easy</strong>. Start with 2–3 rounds and build to 5 as tolerated.</p>
+      <div class="actions timer-settings">
+        <label>Rounds <select id="rounds"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+        <label>Timer audio <select id="timer-audio-mode"><option value="voice">Chime and voice</option><option value="chime">Chime only</option><option value="off">Silent</option></select></label>
+        <button id="timer-audio-test" type="button">Test sound</button>
+      </div>
+      <div id="clock" class="clock">03:00</div><p id="phase" role="status">Ready for round 1 · Brisk</p>
+      <div class="actions"><button id="timer-start" type="button" class="accent">Start timer</button><button id="timer-reset" type="button">Reset</button></div>
+      <p id="timer-log" class="muted"></p>
+      <details class="timer-audio-help"><summary>Listen with your screen locked</summary><p>Choose Chime and voice or Chime only, start the timer and wait for the first cue. Then lock your screen with this tab open. Resume audio playback if your phone pauses it.</p></details>
+      <div class="links card-resources"><a href="https://www.youtube.com/watch?v=AnXel9o5hYg&amp;t=384s" target="_blank" rel="noreferrer">Watch the 3-minute intervals · 6:24</a><a href="https://pubmed.ncbi.nlm.nih.gov/17605959/" target="_blank" rel="noreferrer">Interval walking study</a></div>
+      <audio id="walk-timer-audio" preload="none"></audio>
+      <audio id="walk-preview-audio" preload="none"></audio>
+    </article>
+    <article class="card" id="lifting-guide" hidden>
+      <h2>How to progress your lifts</h2>
+      <ul class="plain"><li>Warm up for 5–10 minutes, then do lighter practice sets before your first heavy lift.</li><li>Start with a load that leaves about 2–3 reps in reserve. Rest roughly 2–3 minutes on compound lifts and 1–2 minutes on accessories.</li><li>When you finish every set at the top of the rep range with good form, try the smallest available weight increase next time.</li></ul>
+      <p>The video suggests three full-body sessions. Your plan puts those sessions on Tuesday, Wednesday and Friday.</p>
+      <a href="https://www.youtube.com/watch?v=AnXel9o5hYg&amp;t=475s" target="_blank" rel="noreferrer">Watch the full-body training recommendation · 7:55</a>
+    </article>
+  </section>
+  <section id="nutrition" class="page" hidden>
+    <div class="section-head"><h1>Nutrition</h1></div>
+    <div class="nutrition-tabs" role="tablist" aria-label="Nutrition tools">
+      <button type="button" role="tab" id="nutrition-tab-plan" aria-controls="nutrition-plan" aria-selected="true">Fasting plan</button>
+      <button type="button" role="tab" id="nutrition-tab-log" aria-controls="nutrition-log" aria-selected="false" tabindex="-1">Meal log</button>
+      <button type="button" role="tab" id="nutrition-tab-smoothies" aria-controls="nutrition-smoothies" aria-selected="false" tabindex="-1">Smoothies</button>
+    </div>
+    <section class="card fasting-plan" id="nutrition-plan" role="tabpanel" aria-labelledby="nutrition-tab-plan" tabindex="0">
+      <h2 id="fasting-heading">Weekly fasting and meal plan</h2>
+      <p><strong>Tuesday through Sunday:</strong> your usual eating window is <strong>12:00–20:00</strong>. Sunday dinner starts the longer overnight fast shown below.</p>
+      <div class="meal-plan-options">
+        <details class="fasting-option" id="regular-16" name="meal-plan" open>
+          <summary><span>16 hours</span> Tuesday to Saturday meals</summary>
+          <ul class="meal-timeline">
+            <li><time datetime="12:00">12:00</time><span data-meal="lunch">Blueberry overnight oats with plain Greek yoghurt.</span></li>
+            <li><time datetime="15:30">15:30</time><span data-meal="snack">Salmon or pilchard tacos with cabbage and avocado.</span></li>
+            <li><time datetime="19:00">19:00</time><span data-meal="dinner">Eggs with spinach, roast potatoes and avocado.</span></li>
+          </ul>
+        </details>
+        <details class="fasting-option" id="sunday-meals" name="meal-plan">
+          <summary><span>16 hours</span> Sunday meals</summary>
+          <ul class="meal-timeline">
+          <li><strong>First meal</strong><time datetime="12:00">12:00</time><span data-meal="lunch">Eggs, spinach and avocado on wholegrain toast.</span></li>
+          <li><strong>Afternoon meal</strong><time datetime="15:30">15:30</time><span data-meal="snack">Chicken or chickpeas, brown rice and mixed vegetables.</span></li>
+          <li><strong>Dinner · finish by 20:00</strong><span data-meal="dinner">Pilchards or lentils, sweet potato and greens.</span></li>
+          </ul>
+        </details>
+        <details class="fasting-option" id="monday-24" name="meal-plan">
+          <summary><span>24 hours</span> Sunday to Monday</summary>
+          <p>Check with a healthcare professional before trying this longer fast.</p>
+          <p>Finish dinner by <strong>20:00 Sunday</strong> and eat again at <strong>20:00 Monday</strong>.</p>
+          <ul class="meal-timeline">
+            <li><time datetime="20:00">20:00</time><span data-meal="dinner">Salmon, pilchards or chickpeas with brown rice and colourful vegetables.</span></li>
+          </ul>
+          <p>Have plain yoghurt and berries afterwards if you’re still hungry.</p>
+        </details>
+      </div>
+      <p><strong>Tuesday lifting:</strong> count from when you finish eating on Monday. If dinner ends at 20:30, 16 hours ends at 12:30 on Tuesday. If you lift in the morning or feel low on energy, eat earlier and shorten the fast.</p>
+      <p>Drink water during the fast. Plain tea or black coffee are optional. If fasting leaves you dizzy, shaky or unwell, end the fast. On Monday, an easy walk is an option if you feel well, and you can walk after eating.</p>
+      <details><summary>When to avoid fasting or get medical advice</summary><p>Avoid fasting if you’re under 18, pregnant or breastfeeding, or have a history of an eating disorder. If you have diabetes or take medication affected by meal timing, speak to your healthcare team before fasting. Longer fasting can carry more risk, and benefits vary.</p></details>
+      <details class="nutrition-sources"><summary>Videos and sources</summary><div class="links"><a href="https://www.youtube.com/watch?v=AnXel9o5hYg&amp;t=677s" target="_blank" rel="noreferrer">Watch the 16- and 24-hour timing · 11:17</a><a href="https://www.youtube.com/watch?v=AnXel9o5hYg&amp;t=1521s" target="_blank" rel="noreferrer">Watch the oats, tacos and egg meal ideas · 25:21</a><a href="https://www.hopkinsmedicine.org/health/expert-qa/intermittent-fasting-what-is-it-and-how-does-it-work" target="_blank" rel="noreferrer">Johns Hopkins fasting guidance</a></div></details>
+    </section>
+    <section class="grid" id="nutrition-log" role="tabpanel" aria-labelledby="nutrition-tab-log" tabindex="0" hidden>
+      <article class="card"><h2>Daily meal log</h2><label class="date-label">Log date <input type="date" id="food-date" aria-describedby="meal-date-help" required></label><p class="muted meal-date-help" id="meal-date-help">Suggested meals fill empty fields for the selected day.</p><div class="actions meal-suggestions" id="meal-suggestions"><button type="button" data-meals-from="sunday-meals" hidden>Fill Sunday meals</button><button type="button" data-meals-from="regular-16" hidden>Fill 16-hour meals</button><button type="button" data-meals-from="monday-24" hidden>Fill Monday dinner</button></div><form id="meal-form"><label>Breakfast <input name="breakfast" maxlength="160" placeholder="Oats, plain yoghurt and berries"></label><label>Lunch <input name="lunch" maxlength="160" placeholder="Chicken or beans, brown rice and greens"></label><label>Dinner <input name="dinner" maxlength="160" placeholder="Pilchards or lentils, potatoes and veg"></label><label>Snack or hydration notes <input name="snack" maxlength="160" placeholder="Fruit and water"></label><button class="accent">Save meals</button></form></article>
+      <article class="card"><h2>Build your meals</h2><ul class="plain"><li>Include a protein source such as eggs, beans, plain yoghurt, fish or chicken.</li><li>Add fibre with vegetables, fruit, oats, whole grains or legumes.</li><li>Keep water handy. Choose portions and meal times that support your training and energy.</li></ul><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noreferrer">WHO healthy diet guidance</a></article>
+    </section>
+    <section class="card smoothie-section" id="nutrition-smoothies" role="tabpanel" aria-labelledby="nutrition-tab-smoothies" tabindex="0" hidden>
+      <h2 id="smoothie-heading">Smoothies for your eating window</h2>
+      <p>These recipes make one serving each. Blend until smooth and add water or ice to thin. Have one with a meal or as a snack during your eating window.</p>
+      <div class="smoothie-grid">
+        <article class="smoothie-recipe smoothie-berry">
+          <h3>Blueberry, yoghurt &amp; chia</h3>
+          <p class="smoothie-nutrients">Protein · fibre · calcium</p>
+          <p>Blend 170 g plain Greek yoghurt, ½ cup frozen blueberries, 1 tbsp chia seeds and 100–150 ml water.</p>
+          <button type="button" class="log-smoothie" aria-label="Add blueberry smoothie to meal log">Add to meal log</button>
+        </article>
+        <article class="smoothie-recipe smoothie-banana">
+          <h3>Banana, oats &amp; peanut butter</h3>
+          <p class="smoothie-nutrients">Carbohydrates · protein · fats</p>
+          <p>Blend 1 banana, 25 g rolled oats, 1 tbsp peanut butter, 150 g plain Greek yoghurt and 150 ml milk. Try it in your eating window around a lifting session.</p>
+          <button type="button" class="log-smoothie" aria-label="Add banana smoothie to meal log">Add to meal log</button>
+        </article>
+        <article class="smoothie-recipe smoothie-mango">
+          <h3>Mango, spinach &amp; soya</h3>
+          <p class="smoothie-nutrients">Vitamin C · plant protein · calcium</p>
+          <p>Blend ½ cup frozen mango, a small handful of baby spinach, 100 g silken tofu and 200 ml unsweetened, calcium-fortified soya milk.</p>
+          <button type="button" class="log-smoothie" aria-label="Add mango smoothie to meal log">Add to meal log</button>
+        </article>
+      </div>
+      <div class="links"><a href="https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/eating-a-balanced-diet/" target="_blank" rel="noreferrer">NHS guidance on fortified milk alternatives</a></div>
+    </section>
+  </section>
+  <section id="supplements" class="page" hidden>
+    <div class="section-head"><h1>Supplements</h1><label class="date-label">Log date <input type="date" id="supp-date" required></label></div>
+    <p class="page-intro">Add products you use, then tick what you took on the selected date. Archive a product when you stop using it.</p>
+    <div class="grid">
+      <article class="card"><h2>Daily supplement log</h2><form id="supp-form"><label>Supplement name <input name="name" required maxlength="80"></label><label>Label or clinician directions <input name="directions" maxlength="160" placeholder="Optional"></label><button class="accent">Add supplement</button></form><ul id="supp-list" class="plain"></ul><details><summary>Archived supplements</summary><ul id="supp-archived" class="plain"></ul></details></article>
+      <article class="card"><h2>Protein powder and creatine</h2><p>Protein powder can help you add protein to meals. Creatine monohydrate may help with repeated high-intensity efforts like lifting. Both are optional.</p><p>Check the label. If you take medication or have a health condition, ask a pharmacist or clinician about interactions.</p><a href="https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-Consumer/" target="_blank" rel="noreferrer">NIH guide to sports supplements</a></article>
+    </div>
+  </section>
+  <section id="routines" class="page" hidden>
+    <div class="section-head"><h1>Routines</h1><label class="date-label">Log date <input type="date" id="routine-date" required></label></div>
+    <p class="page-intro">Tick the habits you completed. The checklist saves as you go, by date.</p>
+    <div class="grid"><article class="card"><h2>Daily checklist</h2><div id="habits"></div></article><article class="card"><h2>First four weeks</h2><ol class="plain"><li>Follow your training schedule and start with manageable walking rounds. Take a baseline measurement if you want to track it.</li><li>Repeat your schedule. Add a walking round if you’re recovering well.</li><li>Plan regular meals around protein and fibre.</li><li>Review your energy and consistency. Repeat your measurements around day 30 if you’re tracking them.</li></ol><div class="links"><a href="#training">Training schedule</a><a href="#nutrition">Meal plan</a><a href="#progress">Check-in history</a></div></article></div>
+  </section>
+  <section id="progress" class="page" hidden>
+    <div class="section-head"><h1>Progress</h1></div>
+    <p class="page-intro">Log weight or waist measurements to see how they change over time.</p>
+    <div class="grid progress-charts">
+      <article class="card trend-card weight-tone"><h2>Weight</h2><div class="trend-value" id="weight-value"></div><p id="weight-trend"></p><canvas id="weight-chart" aria-hidden="true" hidden></canvas></article>
+      <article class="card trend-card waist-tone"><h2>Waist</h2><div class="trend-value" id="waist-value"></div><p id="waist-trend"></p><canvas id="waist-chart" aria-hidden="true" hidden></canvas></article>
+    </div>
+    <div class="grid progress-details">
+      <article class="card"><h2 id="check-in-heading">Log a check-in</h2><p>Enter weight, waist, or both. Use similar conditions each time. Add your height when you log your waist so the app can calculate the ratio.</p>
+        <form id="measure-form">
+          <div class="fields"><label>Check-in date <input type="date" name="date" required></label><label>Weight (kg) <input type="number" name="weight" min="0.1" step="0.1"></label></div>
+          <div class="fields"><label>Waist (cm) <input type="number" name="waist" min="1" max="500" step="0.1"></label><label>Height (cm) <input type="number" name="height" min="1" max="300" step="0.1"></label></div>
+          <button class="accent">Save check-in</button>
+        </form>
+        <details><summary>How to measure your waist</summary><p>Wrap a soft tape around your waist midway between your lowest rib and the top of your hip bone. Breathe out naturally before reading it. The ratio is your waist in centimetres divided by your height in centimetres.</p><div class="links"><a href="https://www.youtube.com/watch?v=dwk8sVCKuio&amp;t=13s" target="_blank" rel="noreferrer">Watch the NHS tape measurement demo · 0:13</a><a href="https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity" target="_blank" rel="noreferrer">NICE measurement guidance</a></div></details>
+      </article>
+      <article class="card"><h2>Check-in history</h2><p id="measure-empty">Your saved check-ins will appear here.</p><div id="measure-history" hidden><p class="muted">Select a date to edit that check-in.</p><div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">Weight</th><th scope="col">Waist</th><th scope="col">Ratio</th></tr></thead><tbody id="measurements"></tbody></table></div></div></article>
+    </div>
+  </section>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+</div>
+<dialog id="exercise-dialog" aria-labelledby="exercise-dialog-title">
+  <div class="exercise-dialog-head"><h2 id="exercise-dialog-title"></h2><form method="dialog"><button type="submit" autofocus>Close</button></form></div>
+  <p id="exercise-variant" hidden></p>
+  <div class="exercise-media">
+    <div class="exercise-demo">
+      <h3>Form demo</h3>
+      <label id="exercise-demo-variant" hidden>Demo variation <select id="exercise-demo-select"><option>Pull-up</option><option>Assisted pull-up</option></select></label>
+      <div class="exercise-video-frame"><video id="exercise-video" controls playsinline preload="metadata" aria-label="Exercise form demonstration"></video><iframe id="exercise-video-embed" title="Exercise form demonstration" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe></div>
+      <p id="exercise-video-status" class="muted" role="status" hidden></p>
+      <p class="exercise-video-links"><a id="exercise-video-source" target="_blank" rel="noreferrer">StrengthLog source and instructions</a></p>
+    </div>
+    <div class="exercise-positions"><h3>Original guide positions</h3><div id="exercise-frames" class="exercise-frames"></div></div>
+  </div>
+</dialog>
+</body>
+</html>
