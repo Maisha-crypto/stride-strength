@@ -2,6 +2,10 @@
 
 A personal fitness planner with a weekly training schedule, exercise form demos, a voice-guided walking timer, nutrition tools, and progress tracking.
 
+## Open the app
+
+[Open Stride & Strength on GitHub Pages](https://maisha-crypto.github.io/stride-strength/).
+
 ## Run locally
 
 Serve the `dist` folder over HTTP. With Python 3 installed, run this from the repository root.
